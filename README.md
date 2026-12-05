@@ -17,7 +17,7 @@ Built with React (Vite), Tailwind CSS, Node.js, Express and MongoDB (Mongoose).
 
 **Get the code**
 ```bash
-git clone <repository-url>
+git clone https://github.com/sirumf/loagma-hiring-desk.git
 cd loagma-hiring-desk
 ```
 
