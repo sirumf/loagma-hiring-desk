@@ -52,7 +52,7 @@ Seeding is optional. It fills the app with sample data so you can explore it str
 ```bash
 npm run seed
 ```
-- It creates three jobs (Founding Engineer, AI Engineer and a closed Sales Executive) and ten fictional applications with notes and status history.
+- It creates a jobs (Founding Engineer) and five fictional applications with notes and status history.
 - Important: seeding deletes all existing jobs, candidates, applications, notes and history before loading the demo data. Only run it on a database you are happy to reset.
 - If you skip seeding, the app starts empty. Open the admin panel, go to Jobs, create a job, and use its apply link to submit your own test application.
 

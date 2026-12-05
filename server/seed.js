@@ -15,7 +15,17 @@ await Promise.all([Job, Candidate, Application, Note, StageHistory].map((m) => m
 const founding = await Job.create({
   title: "Founding Engineer",
   description:
-    "Loagma is a B2B wholesale grocery platform. As a founding engineer you will own large parts of our product end to end: ordering, inventory, supplier tools and the systems behind them.\n\nYou will work directly with the founders, ship weekly and make the architecture decisions that the rest of the team builds on.",
+    `This is not a ticket-taking job. You will be the person responsible for Loagma's technology. You will own the apps end to end: keep them running, fix what breaks, and decide what to build next. \n
+    You will work directly with the founder and the operations team. When a warehouse worker, delivery driver or customer has a problem, you will understand it and fix it in the product. \n
+    Responsibilities: 
+      - Build and maintain the Loagma web and mobile apps.
+      - Keep all apps stable and fast; fix production issues quickly when orders or deliveries are affected.
+      - Plan and build new features based on what the business needs. 
+      - Review code from other developers, including AI-written code, and make sure it is tested and safe before it goes live. 
+      - Manage releases to the Play Store / App Store and deployments to servers. 
+      - Keep the database healthy: backups, performance, data correctness. 
+      - Write simple documentation so the system is not dependent on one person.
+      - Talk to operations, sales and warehouse staff to understand problems first-hand.`,
   location: "Hyderabad",
   employmentType: "Full-time",
   experienceRequired: "3+ years building production web applications",
@@ -25,28 +35,6 @@ const founding = await Job.create({
     { label: "Describe a product you built end to end and what you owned.", required: true },
     { label: "Why do you want to work on B2B grocery supply chains?", required: true },
   ],
-});
-
-const aiEngineer = await Job.create({
-  title: "AI Engineer",
-  description: "Build demand forecasting and catalogue matching models that help our buyers order the right stock.",
-  location: "Hyderabad",
-  employmentType: "Full-time",
-  experienceRequired: "2+ years in applied machine learning",
-  salaryMin: 1200000, salaryMax: 2000000, salaryPeriod: "year",
-  status: "Open",
-  questions: [{ label: "Which model have you shipped to production, and how did you measure it?", required: true }],
-});
-
-const sales = await Job.create({
-  title: "Sales Executive",
-  description: "Onboard kirana stores and restaurants onto Loagma and grow their monthly orders.",
-  location: "Hyderabad",
-  employmentType: "Full-time",
-  experienceRequired: "1+ year in field sales",
-  salaryMin: 20000, salaryMax: 25000, salaryPeriod: "month",
-  status: "Closed",
-  questions: [],
 });
 
 async function addApplication(job, person, stage, daysAgo, extra = {}) {
@@ -112,15 +100,5 @@ await addApplication(founding, { name: "Priya Nair", email: "priya.nair@example.
   notes: ["Interview booked for Friday."],
 });
 
-// Same person applying to a second job reuses the same candidate profile.
-await addApplication(aiEngineer, { name: "Ananya Reddy", email: "ananya.reddy@example.com", phone: "+91 98480 11223", city: "Hyderabad", linkedinUrl: "https://linkedin.com/in/ananya-demo" }, "New", 1, { experienceYears: 5 });
-await addApplication(aiEngineer, { name: "Karthik Rao", email: "karthik.rao@example.com", phone: "+91 98111 90909", city: "Hyderabad" }, "Reviewing", 4, {
-  experienceYears: 4, portfolioLinks: ["https://github.com/karthik-demo"],
-});
-await addApplication(aiEngineer, { name: "Meera Joshi", email: "meera.joshi@example.com", phone: "+91 98222 10101", city: "Mumbai" }, "Shortlisted", 5, { experienceYears: 3 });
-
-await addApplication(sales, { name: "Vikram Singh", email: "vikram.singh@example.com", phone: "+91 98333 20202", city: "Hyderabad" }, "Hired", 30, { experienceYears: 2 });
-await addApplication(sales, { name: "Farah Khan", email: "farah.khan@example.com", phone: "+91 98444 30303", city: "Secunderabad" }, "Reviewing", 20, { experienceYears: 1 });
-
-console.log("Seeded 3 jobs and 10 applications.");
+console.log("Seeded 1 jobs and 5 applications.");
 await mongoose.disconnect();
