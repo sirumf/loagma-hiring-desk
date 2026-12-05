@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/*
+  Design tokens
+  Brand: ink (chocolate brown) for text and sidebar, amber for primary actions
+  and active states, sand for rare highlights.
+  Neutrals: paper (page), white (surfaces), subtle (table headers, hover), line (borders).
+  Type scale (Inter): page title text-2xl semibold, section heading text-base semibold,
+  body text-sm, secondary text-sm muted, captions text-xs muted.
+  Controls: buttons h-9, inputs h-10, radius rounded-md everywhere.
+*/
+@theme {
+  --color-ink: #492203;
+  --color-amber: #E7A31E;
+  --color-sand: #F8E5A7;
+  --color-paper: #FBF8F1;
+  --color-subtle: #F6F1E5;
+  --color-line: #E7E0D0;
+  --color-muted: #7A6955;
+  --color-danger: #9F2D1F;
+  --color-success: #2F6B33;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { letter-spacing: -0.01em; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
