@@ -28,8 +28,8 @@ const founding = await Job.create({
       - Talk to operations, sales and warehouse staff to understand problems first-hand.`,
   location: "Hyderabad",
   employmentType: "Full-time",
-  experienceRequired: "3+ years building production web applications",
-  salaryMin: 1800000, salaryMax: 2800000, salaryPeriod: "year",
+  experienceRequired: "2+ years",
+  salaryMin: 15000, salaryMax: 50000, salaryPeriod: "month",
   status: "Open",
   questions: [
     { label: "Describe a product you built end to end and what you owned.", required: true },
